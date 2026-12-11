@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIBA FIGHTER II — 柴犬 VS 浣熊 街機對打</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="arcade-wrapper">
+    <!-- Top Marquee Header -->
+    <header class="marquee">
+      <div class="marquee-brand">
+        <span class="badge-16bit">16-BIT ARCADE</span>
+        <h1>SHIBA FIGHTER II <span class="sub-zh">柴犬 VS 浣熊</span></h1>
+      </div>
+      <div class="marquee-controls">
+        <button id="btn-mode-1p" class="cab-btn active" title="單人對戰電腦">1P VS CPU</button>
+        <button id="btn-mode-2p" class="cab-btn" title="雙人同機對打">1P VS 2P</button>
+        <select id="select-diff" class="cab-select" title="電腦難度">
+          <option value="easy">難度：簡單</option>
+          <option value="normal" selected>難度：普通</option>
+          <option value="hard">難度：街機高手</option>
+        </select>
+        <button id="btn-swap" class="cab-btn" title="交換操作角色">換角 (柴犬/浣熊)</button>
+        <button id="btn-bgm" class="cab-btn active" title="開關背景音樂與音效">🔊 音效開</button>
+        <button id="btn-crt" class="cab-btn active" title="開關復古掃描線">📺 CRT</button>
+        <button id="btn-restart" class="cab-btn accent" title="重新開局">↺ 重來</button>
+      </div>
+    </header>
+
+    <!-- Main Arcade Monitor Bezel -->
+    <main class="monitor-bezel">
+      <div class="screen-container crt-on" id="screen-container">
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+        <div class="crt-overlay" aria-hidden="true"></div>
+
+        <!-- Title / Start Overlay -->
+        <div id="title-overlay" class="overlay visible">
+          <div class="title-card">
+            <div class="title-tag">HARBOR DOCK CHAMPIONSHIP</div>
+            <h2 class="arcade-logo">
+              <span class="logo-shiba">SHIBA</span>
+              <span class="logo-vs">VS</span>
+              <span class="logo-raccoon">RACCOON</span>
+            </h2>
+            <p class="arcade-subtitle">柴犬飛骨爆衝 × 浣熊鐵蓋旋風 — 經典三戰兩勝平面對打</p>
+
+            <div class="mode-pick-row">
+              <button id="start-1p-shiba" class="start-btn primary">
+                🐕 單人模式：扮演柴犬
+                <small>VS 電腦浣熊</small>
+              </button>
+              <button id="start-1p-raccoon" class="start-btn secondary">
+                🦝 單人模式：扮演浣熊
+                <small>VS 電腦柴犬</small>
+              </button>
+              <button id="start-2p" class="start-btn gold">
+                ⚔️ 雙人對戰：1P VS 2P
+                <small>同台鍵盤熱血對打</small>
+              </button>
+            </div>
+            <div class="press-start-hint">按 ENTER / SPACE 或點擊上方模式立即開打！</div>
+          </div>
+        </div>
+
+        <!-- Match Over Overlay -->
+        <div id="gameover-overlay" class="overlay">
+          <div class="gameover-card">
+            <div id="winner-banner" class="winner-banner">SHIBA WINS!</div>
+            <div id="winner-sub" class="winner-sub">柴犬稱霸港口碼頭！</div>
+            <div id="match-stats" class="match-stats"></div>
+            <div class="gameover-actions">
+              <button id="btn-rematch" class="start-btn primary">再戰一場 (ENTER)</button>
+              <button id="btn-back-title" class="start-btn secondary">回到標題畫面</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controls Legend Panel -->
+    <section class="controls-panel">
+      <div class="ctrl-card p1-card">
+        <div class="ctrl-title">
+          <span class="dot p1-dot"></span>
+          <strong id="p1-ctrl-label">1P 柴犬 SHIBA</strong>
+        </div>
+        <div class="key-grid">
+          <span><kbd>A</kbd><kbd>D</kbd> 移動 / 後退防禦</span>
+          <span><kbd>W</kbd> 跳躍 / <kbd>S</kbd> 蹲防</span>
+          <span><kbd>J</kbd> 輕拳</span>
+          <span><kbd>K</kbd> 高踢</span>
+          <span><kbd>U</kbd> <span id="p1-skill-u">骨頭飛鏢 (或 <kbd>S</kbd>→<kbd>D</kbd>+<kbd>J</kbd>)</span></span>
+          <span><kbd>I</kbd> <span id="p1-skill-i">狂犬爆衝</span> / <kbd>O</kbd> <span id="p1-skill-o">肉球流星群</span></span>
+        </div>
+      </div>
+
+      <div class="ctrl-card p2-card">
+        <div class="ctrl-title">
+          <span class="dot p2-dot"></span>
+          <strong id="p2-ctrl-label">2P 浣熊 RACCOON (雙人模式)</strong>
+        </div>
+        <div class="key-grid">
+          <span><kbd>←</kbd><kbd>→</kbd> 移動 / 後退防禦</span>
+          <span><kbd>↑</kbd> 跳躍 / <kbd>↓</kbd> 蹲防</span>
+          <span><kbd>1</kbd> / <kbd>N</kbd> 輕拳</span>
+          <span><kbd>2</kbd> / <kbd>M</kbd> 高踢</span>
+          <span><kbd>4</kbd> / <kbd>,</kbd> <span id="p2-skill-u">鐵蓋飛盤</span></span>
+          <span><kbd>5</kbd> / <kbd>.</kbd> <span id="p2-skill-i">旋風尾擊</span> / <kbd>6</kbd> / <kbd>/</kbd> <span id="p2-skill-o">垃圾桶轟炸</span></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
